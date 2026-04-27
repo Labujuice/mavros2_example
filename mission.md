@@ -26,4 +26,17 @@
 - 兩套MAVROS就只要單純轉發即可, 我只是要驗證通訊。
 
 ## TODO
-**請gemini breakdown**
+### Phase 1: Docker 與基礎環境 (Standard MAVROS)
+- [ ] **1.1 建立目錄結構**：建立 `docker/`, `config/`, `scripts/` 等資料夾。
+- [ ] **1.2 撰寫 Dockerfile**：基於 `ros:jazzy`，安裝 `mavros` 與 `pymavlink`。
+- [ ] **1.3 撰寫 MAVROS 設定檔**：設定 `port_a` (16550) 與 `port_b` (16551) 的 UDP 對接。
+- [ ] **1.4 撰寫 docker-compose.yml**：定義 `mavros_a` 與 `mavros_b` 服務並設定 namespace。
+
+### Phase 2: Python 測試程式實作
+- [ ] **2.1 實作 `send_packet.py`**：利用 `pymavlink` 封裝並發布至 `/port_a/uas1/mavlink_sink`。
+- [ ] **2.2 實作 `receive_check.py`**：訂閱 `/port_b/uas1/mavlink_source` 並解析驗證。
+
+### Phase 3: 自定義 MAVLink 編譯 (Advanced)
+- [ ] **3.1 整合 MAVLink Submodule**：引入官方 MAVLink repo。
+- [ ] **3.2 建立 Colcon Workspace**：從 Source 編譯 MAVROS 並鏈接自定義 MAVLink。
+- [ ] **3.3 更新 Docker 流程**：自動化編譯與部署流程。
