@@ -1,0 +1,24 @@
+services:
+  mavros_a:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: mavros-jazzy:latest
+    container_name: mavros_a
+    network_mode: host
+    volumes:
+      - ./config:/config
+    namespace: port_a
+    command: ros2 run mavros mavros_node --ros-args --namespace port_a --params-file /config/mavros_port_a.yaml
+
+  mavros_b:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: mavros-jazzy:latest
+    container_name: mavros_b
+    network_mode: host
+    volumes:
+      - ./config:/config
+    namespace: port_b
+    command: ros2 run mavros mavros_node --ros-args --namespace port_b --params-file /config/mavros_port_b.yaml

@@ -1,0 +1,6 @@
+# Configuration for Node B
+/**:
+  ros__parameters:
+    fcu_url: "udp://:16551@127.0.0.1:16550"
+    system_id: 2
+    component_id: 1

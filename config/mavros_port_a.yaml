@@ -1,0 +1,8 @@
+# Configuration for Node A
+/**:
+  ros__parameters:
+    fcu_url: "udp://:16550@127.0.0.1:16551"
+    system_id: 1
+    component_id: 1
+    # We use the router to pass MAVLink messages
+    # The topics will be under <namespace>/uas1/mavlink_sink and source
