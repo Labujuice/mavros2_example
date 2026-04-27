@@ -8,6 +8,7 @@ services:
     network_mode: host
     volumes:
       - ./config:/config
+      - ./scripts:/scripts
     command: ros2 run mavros mavros_node --ros-args -r __ns:=/port_a --params-file /config/mavros_port_a.yaml
 
   mavros_b:
@@ -19,4 +20,5 @@ services:
     network_mode: host
     volumes:
       - ./config:/config
+      - ./scripts:/scripts
     command: ros2 run mavros mavros_node --ros-args -r __ns:=/port_b --params-file /config/mavros_port_b.yaml
