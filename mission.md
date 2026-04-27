@@ -27,7 +27,7 @@
 
 ## TODO
 ### Phase 1: Docker 與基礎環境 (Standard MAVROS)
-- [ ] **1.1 建立目錄結構**：建立 `docker/`, `config/`, `scripts/` 等資料夾。
+- [x] **1.1 建立目錄結構**：建立 `docker/`, `config/`, `scripts/` 等資料夾。
 - [ ] **1.2 撰寫 Dockerfile**：基於 `ros:jazzy`，安裝 `mavros` 與 `pymavlink`。
 - [ ] **1.3 撰寫 MAVROS 設定檔**：設定 `port_a` (16550) 與 `port_b` (16551) 的 UDP 對接。
 - [ ] **1.4 撰寫 docker-compose.yml**：定義 `mavros_a` 與 `mavros_b` 服務並設定 namespace。
