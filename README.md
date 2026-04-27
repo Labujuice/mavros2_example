@@ -7,7 +7,7 @@
 - **Node A**: 命名空間 `/port_a`，UDP 監聽 `16550`，傳送至 `16551`。
 - **Node B**: 命名空間 `/port_b`，UDP 監聽 `16551`，傳送至 `16550`。
 - **通訊路徑**: 
-  `send_packet.py` -> `/port_a/uas1/mavlink_sink` -> **MAVROS A** -> (UDP) -> **MAVROS B** -> `/port_b/uas1/mavlink_source` -> `receive_check.py`
+  `send_packet.py` -> `/port_a/mavlink_sink` -> **MAVROS A** -> (UDP) -> **MAVROS B** -> `/port_b/mavlink_source` -> `receive_check.py`
 
 ## 快速開始
 
@@ -17,11 +17,11 @@ docker build -t mavros-jazzy:latest -f docker/Dockerfile .
 ```
 
 ### 2. 啟動 MAVROS 服務
-使用 Docker Compose 一鍵啟動兩套 MAVROS：
+本專案提供啟動腳本，一鍵啟動兩套 MAVROS 並掛載設定與腳本：
 ```bash
-docker compose up -d
+./scripts/startup.sh
 ```
-*注意：本專案使用 `network_mode: host` 以確保兩台容器間的 UDP 通訊順暢。*
+*注意：腳本會使用 `network_mode: host` 以確保兩台容器間的 UDP 通訊順暢。*
 
 ## 通訊測試步驟
 

@@ -33,8 +33,8 @@
 - [x] **1.4 撰寫 docker-compose.yml**：定義 `mavros_a` 與 `mavros_b` 服務並設定 namespace。
 
 ### Phase 2: Python 測試程式實作
-- [x] **2.1 實作 `send_packet.py`**：利用 `pymavlink` 封裝並發布至 `/port_a/uas1/mavlink_sink`。
-- [x] **2.2 實作 `receive_check.py`**：訂閱 `/port_b/uas1/mavlink_source` 並解析驗證。
+- [x] **2.1 實作 `send_packet.py`**：利用 `pymavlink` 封裝並發布至 `/port_a/mavlink_sink`。
+- [x] **2.2 實作 `receive_check.py`**：訂閱 `/port_b/mavlink_source` 並解析驗證。
 
 ### Phase 3: 自定義 MAVLink 編譯 (Advanced)
 - [ ] **3.1 整合 MAVLink Submodule**：引入官方 MAVLink repo。

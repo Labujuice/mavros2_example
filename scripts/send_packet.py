@@ -8,7 +8,7 @@ import time
 class MavlinkSender(Node):
     def __init__(self):
         super().__init__('mavlink_sender')
-        self.publisher_ = self.create_publisher(Mavlink, '/port_a/uas1/mavlink_sink', 10)
+        self.publisher_ = self.create_publisher(Mavlink, '/port_a/mavlink_sink', 10)
         self.timer = self.create_timer(1.0, self.timer_callback)
         self.get_logger().info('Mavlink Sender Node started')
         

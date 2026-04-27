@@ -10,10 +10,10 @@ class MavlinkReceiver(Node):
         super().__init__('mavlink_receiver')
         self.subscription = self.create_subscription(
             Mavlink,
-            '/port_b/uas1/mavlink_source',
+            '/port_b/mavlink_source',
             self.listener_callback,
             10)
-        self.get_logger().info('Mavlink Receiver Node started, listening on /port_b/uas1/mavlink_source')
+        self.get_logger().info('Mavlink Receiver Node started, listening on /port_b/mavlink_source')
         
         # Initialize mavlink for decoding
         self.mav = mavutil.mavlink.MAVLink(None)

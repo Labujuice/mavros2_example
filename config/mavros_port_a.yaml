@@ -3,7 +3,7 @@
   ros__parameters:
     fcu_url: "udp://:16550@127.0.0.1:16551"
     gcs_url: ""
-    uas_url: "/port_a/uas1"
+    uas_url: "/uas1"
     system_id: 1
     component_id: 1
     target_system_id: 2
