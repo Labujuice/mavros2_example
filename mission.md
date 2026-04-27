@@ -12,6 +12,18 @@
   - 使用ROSTOPC ECHO 去看看是否有收到該封包
   - 反之則是另外一個程式從 port_B 做一樣的事情
 
+## env and conditions
+- ROS2 version: Jazzy
+- passthrough 在 ros2 已經不是使用 /mavros/mavlink/to and from 操作. 應該是 /port_a/mavlink_sink and /port_a/mavlink_source, 這一點請務必去查資料。
+- UDP 連結細節： 
+  - A 端 udp://:16550@localhost:16551
+  - B 端 udp://:16551@localhost:16550
+- MAVLink 封裝庫 
+  - 階段一: 直接安裝現有的mavros即可
+  - 階段二: 請使用標準的 mavlink repo當作submodule, 並且加以自動產生並編譯新的MAVROS
+- Docker
+  - 如果可以請使用 docker-compose, 但是啟動文件請寫清楚
+- 兩套MAVROS就只要單純轉發即可, 我只是要驗證通訊。
 
 ## TODO
 **請gemini breakdown**
