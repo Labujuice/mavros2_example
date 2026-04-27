@@ -49,10 +49,18 @@ docker exec -it mavros_a bash -c "source /opt/ros/jazzy/setup.bash && python3 /s
 
 ### 觀察原始 ROS 2 Topic
 您可以使用 ROS 2 標準指令觀察原始的 MAVLink 訊息流：
-```bash
-# 觀察 Port B 收到的原始 MAVLink 封包
-docker exec -it mavros_b bash -c "source /opt/ros/jazzy/setup.bash && ros2 topic echo /port_b/uas1/mavlink_source"
 
+```bash
+# 觀察 Port B 收到的原始 MAVLink 封包 (由 MAVROS B Router 發布)
+docker exec -it mavros_b bash -c "source /opt/ros/jazzy/setup.bash && ros2 topic echo /port_b/mavlink_source"
+
+# 觀察 Port A 發出的原始 MAVLink 封包 (注入到 MAVROS A Router)
+docker exec -it mavros_a bash -c "source /opt/ros/jazzy/setup.bash && ros2 topic echo /port_a/mavlink_sink"
+```
+
+### 觀察 MAVLink 解析後的訊息 (若插件有啟用)
+如果通訊正常且 MAVROS 插件正確解析了 MAVLink 封包，您也可以直接觀察高階主題：
+```bash
 # 觀察 MAVROS 自動解析後的文字訊息
 docker exec -it mavros_b bash -c "source /opt/ros/jazzy/setup.bash && ros2 topic echo /port_b/statustext/recv"
 ```
