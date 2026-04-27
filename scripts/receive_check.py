@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import rclpy
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
 from mavros_msgs.msg import Mavlink
 from pymavlink import mavutil
 import struct
@@ -12,57 +13,38 @@ class MavlinkReceiver(Node):
             Mavlink,
             '/port_b/mavlink_source',
             self.listener_callback,
-            10)
-        self.get_logger().info('Mavlink Receiver Node started, listening on /port_b/mavlink_source')
-        
-        # Initialize mavlink for decoding
-        self.mav = mavutil.mavlink.MAVLink(None)
+            qos_profile_sensor_data)
+        self.get_logger().info('Mavlink Receiver Node started (Best Effort QoS)')
 
     def listener_callback(self, ros_msg):
-        # Reconstruct the raw MAVLink 2 packet from ROS 2 Mavlink message
-        # Header: magic(1), len(1), incompat(1), compat(1), seq(1), sysid(1), compid(1), msgid(3) = 10 bytes
-        header = struct.pack('<BBBBBBBBBB', 
-            ros_msg.magic, 
-            ros_msg.len, 
-            ros_msg.incompat_flags, 
-            ros_msg.compat_flags, 
-            ros_msg.seq, 
-            ros_msg.sysid, 
-            ros_msg.compid,
-            ros_msg.msgid & 0xFF,
-            (ros_msg.msgid >> 8) & 0xFF,
-            (ros_msg.msgid >> 16) & 0xFF
-        )
+        # In MAVROS 2, ros_msg.msgid is the actual MAVLink Message ID.
+        # STATUSTEXT ID is 253.
         
-        # Payload
-        payload_bytes = b''
-        for val in ros_msg.payload64:
-            payload_bytes += struct.pack('<Q', val)
+        if ros_msg.msgid == 253:  # MAVLINK_MSG_ID_STATUSTEXT
+            try:
+                # Reconstruct payload from payload64
+                payload_bytes = b''
+                for val in ros_msg.payload64:
+                    payload_bytes += struct.pack('<Q', val)
+                
+                # Trim to actual length
+                payload_bytes = payload_bytes[:ros_msg.len]
+                
+                # STATUSTEXT structure: severity(1), text(50)
+                if len(payload_bytes) >= 1:
+                    severity = payload_bytes[0]
+                    text = payload_bytes[1:].decode('utf-8', errors='ignore').strip('\x00')
+                    self.get_logger().info(f'RECEIVE [STATUSTEXT]: "{text}" (Severity: {severity}, SysID: {ros_msg.sysid})')
+            except Exception as e:
+                self.get_logger().error(f'Failed to parse STATUSTEXT: {e}')
         
-        # Trim payload to actual length
-        payload_bytes = payload_bytes[:ros_msg.len]
+        elif ros_msg.msgid == 0:
+            self.get_logger().info(f'RECEIVE [HEARTBEAT] from SysID: {ros_msg.sysid}')
         
-        # Checksum
-        checksum = struct.pack('<H', ros_msg.checksum)
-        
-        full_packet = header + payload_bytes + checksum
-        
-        try:
-            # Decode using pymavlink
-            msg = self.mav.parse_char(full_packet) # This is a bit tricky with parse_char for full buffer
-            # Alternative: use decode() if available or manual parse
-            # For simplicity in testing, we just check the msgid and raw data if parse fails
-            
-            if ros_msg.msgid == mavutil.mavlink.MAVLINK_MSG_ID_STATUSTEXT:
-                # Manually unpack STATUSTEXT for verification
-                # severity(1), text(50)
-                severity = payload_bytes[0]
-                text = payload_bytes[1:].decode('utf-8', errors='ignore').strip('\x00')
-                self.get_logger().info(f'RECEIVE [STATUSTEXT]: {text} (Severity: {severity})')
-            else:
-                self.get_logger().info(f'RECEIVE [MSGID {ros_msg.msgid}]: sysid={ros_msg.sysid}, len={ros_msg.len}')
-        except Exception as e:
-            self.get_logger().error(f'Error decoding packet: {e}')
+        else:
+            # Uncomment for debugging other messages
+            # self.get_logger().info(f'RECEIVE [MSGID {ros_msg.msgid}]: sysid={ros_msg.sysid}, len={ros_msg.len}')
+            pass
 
 def main(args=None):
     rclpy.init(args=args)
